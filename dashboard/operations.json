@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-10T14:33:02+05:30",
+  "summary": {
+    "downloaded_sessions": 2718,
+    "unavailable_sessions": 141,
+    "failed_sessions": 0,
+    "raw_bytes": 1009559623,
+    "data_bytes": 1744317068,
+    "data_files": 6879,
+    "release_files": 68,
+    "ledger_rows": 722,
+    "membership_sessions": 1238,
+    "sessions_above_500": 678
+  },
+  "company_identity": {
+    "observed_tickers": 731,
+    "observed_company_estimate": 724,
+    "ledger_tickers": 746,
+    "ledger_company_estimate": 725
+  },
+  "download": {
+    "start_date": "2015-12-01",
+    "end_date": "2026-12-04",
+    "downloaded": 2718,
+    "unavailable": 141,
+    "failed": 0,
+    "status": "complete"
+  },
+  "stages": [
+    {
+      "name": "Download official reports",
+      "status": "complete",
+      "detail": "2718 trading sessions cached"
+    },
+    {
+      "name": "Extract membership releases",
+      "status": "complete",
+      "detail": "68 official CSV sources"
+    },
+    {
+      "name": "Combine membership ledger",
+      "status": "complete",
+      "detail": "722 extracted change rows"
+    },
+    {
+      "name": "Validate historical membership",
+      "status": "attention",
+      "detail": "Intervals rebuilt. Source reconciliation pending. 500 securities on 643 sessions, 501 securities on 1,033 sessions, 502 securities on 1,042 sessions."
+    },
+    {
+      "name": "Load point-in-time candles",
+      "status": "complete",
+      "detail": "606,274 adjusted feature rows across 1,238 sessions"
+    },
+    {
+      "name": "Baselines and transaction costs",
+      "status": "complete",
+      "detail": "Multi-year equal-weight and three cost scenarios complete"
+    },
+    {
+      "name": "Review extreme moves",
+      "status": "attention",
+      "detail": "42 flags in the processed feature output. 38 entries in the historical review ledger. Review coverage requires matching by symbol and date."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Raw NSE reports",
+      "files": 5436,
+      "bytes": 1009559623
+    },
+    {
+      "name": "Processed datasets",
+      "files": 19,
+      "bytes": 269361372
+    },
+    {
+      "name": "Features",
+      "files": 12,
+      "bytes": 438046157
+    },
+    {
+      "name": "Analysis outputs",
+      "files": 60,
+      "bytes": 5068390
+    },
+    {
+      "name": "Membership sources",
+      "files": 101,
+      "bytes": 277449
+    },
+    {
+      "name": "Benchmarks",
+      "files": 4,
+      "bytes": 710413
+    }
+  ],
+  "recent_files": [
+    {
+      "path": "data/membership/nifty500_intervals_2015_2026.csv",
+      "bytes": 32908,
+      "modified": "2026-12-10T12:40:42+05:30"
+    },
+    {
+      "path": "data/membership/nifty500_changes_extracted_2015_2026.csv",
+      "bytes": 65022,
+      "modified": "2026-12-09T23:48:45+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_inventory_2015_2021.json",
+      "bytes": 20652,
+      "modified": "2026-12-09T23:48:32+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2015-12-14-ind_prs07122015.csv",
+      "bytes": 234,
+      "modified": "2026-12-09T23:48:24+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2016-01-18-ind_prs11012016.csv",
+      "bytes": 148,
+      "modified": "2026-12-09T23:48:23+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2016-04-01-ind_prs22022016_2.csv",
+      "bytes": 7229,
+      "modified": "2026-12-09T23:48:22+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2016-09-30-ind_prs12082016.csv",
+      "bytes": 2351,
+      "modified": "2026-12-09T23:48:18+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2016-10-24-ind_prs17102016.csv",
+      "bytes": 145,
+      "modified": "2026-12-09T23:48:17+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2017-01-23-ind_prs16012017.csv",
+      "bytes": 415,
+      "modified": "2026-12-09T23:48:14+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2017-03-31-ind_prs16022017.csv",
+      "bytes": 2340,
+      "modified": "2026-12-09T23:48:13+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2017-03-31-ind_prs07032017.csv",
+      "bytes": 321,
+      "modified": "2026-12-09T23:48:11+05:30"
+    },
+    {
+      "path": "data/membership/archive_scan_2015_2021/2017-05-26-ind_prs27042017.csv",
+      "bytes": 335,
+      "modified": "2026-12-09T23:48:10+05:30"
+    }
+  ]
+}

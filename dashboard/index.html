@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Private ARTHA quantitative research dashboard" />
+    <title>ARTHA Research Terminal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="mobile.css?v=2" />
+    <style>.chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin:-4px 0 8px;color:var(--muted);font-size:.72rem}.chart-legend span:before{content:"";display:inline-block;width:16px;height:2px;margin:0 6px 3px 0;background:var(--series-color)}.chart-line{stroke-width:2.3}.chart-picker{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:9px 34px 9px 11px;font-size:.9rem}.range-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 10px}.range-controls button,.range-controls input,.explorer-controls input,.explorer-controls select{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:8px 10px}.range-controls button{cursor:pointer}.range-controls button.active{color:var(--green);border-color:#2c7355;background:rgba(71,230,160,.08)}.range-controls label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.72rem}.explorer-controls{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}.explorer-controls input{min-width:230px}.stock-chart{height:430px}.stock-note{color:var(--muted);font-size:.82rem}.stock-tape{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;max-height:315px;overflow:auto}.stock-chip{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px;border-radius:7px;text-align:left;cursor:pointer}.stock-chip strong,.stock-chip span{display:block}.stock-chip span{font-size:.75rem;color:var(--green)}.stock-chip.loss span{color:var(--red)}.stock-chip:hover{border-color:#2c7355}.action-key{color:var(--amber);font-weight:700}.operations-pipeline li{padding-bottom:20px}.file-categories>div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.file-categories>div:last-child{border:0}.file-categories span,.file-categories small{display:block}.file-categories small{color:var(--muted);font-size:.72rem}.file-categories b{color:var(--green);font-size:.86rem}.file-table-wrap{overflow:auto}.file-table{width:100%;border-collapse:collapse;font-size:.8rem}.file-table th,.file-table td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line)}.file-table th{color:var(--muted)}.file-table td:first-child{max-width:620px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-table td:nth-child(2),.file-table td:nth-child(3){white-space:nowrap}@media(max-width:650px){.stock-chart{height:330px}.explorer-controls>*{width:100%}.explorer-controls input{min-width:0}.chart-picker{width:100%}}</style>
+    <style>
+      .notes-intro{max-width:780px;color:var(--muted);margin:0 0 20px}.notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.note-card{min-height:190px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(18,35,30,.96),rgba(11,23,19,.96));color:var(--text);border-radius:12px;padding:19px;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:.15s ease}.note-card:hover{border-color:#2c7355;transform:translateY(-2px)}.note-card.warning{border-color:#584a2c}.note-number{color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.16em}.note-card h2{margin:12px 0 8px}.note-card p{color:var(--muted);font-size:.82rem;margin:0}.note-card .tag{margin-top:auto;align-self:flex-start}.notes-detail{max-width:980px}.notes-back{margin-bottom:18px}.notes-article{padding:28px}.notes-article>p{color:var(--muted)}.notes-block{padding:20px 0;border-top:1px solid var(--line)}.notes-block:first-of-type{margin-top:22px}.notes-block h2{margin-bottom:10px}.notes-block p,.notes-block li{color:var(--muted)}.notes-block ul{padding-left:20px}.formula,.notes-code{border-left:3px solid var(--green);background:rgba(71,230,160,.055);padding:11px 14px;margin:8px 0;border-radius:0 7px 7px 0;color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem}.notes-code{white-space:pre-wrap;border-left-color:var(--amber)}@media(max-width:1000px){.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.notes-grid{grid-template-columns:1fr}.note-card{min-height:165px}.notes-article{padding:19px}}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div><strong>ARTHA</strong><span>Research Terminal</span></div>
+        </div>
+        <nav aria-label="Dashboard sections">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="artha">ARTHA</button>
+          <button class="nav-item" data-view="performance">Performance</button>
+          <button class="nav-item" data-view="data">Data health</button>
+          <button class="nav-item" data-view="operations">Data operations</button>
+          <button class="nav-item" data-view="notes">Project notes</button>
+          <button class="nav-item" data-view="stocks">Stock explorer</button>
+          <button class="nav-item" data-view="models">Model lab</button>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="status-dot"></span>
+          <div><strong>Research only</strong><span>No live orders</span></div>
+        </div>
+      </aside>
+
+      <main>
+        <header>
+          <div>
+            <p class="eyebrow" id="dataset-period">NIFTY 500</p>
+            <h1 id="page-title">System overview</h1>
+          </div>
+          <div class="header-actions">
+            <select id="dashboard-chart-select" class="chart-picker" aria-label="Choose dashboard chart">
+              <option value="comparative">Comparative growth</option>
+              <option value="strategy">Strategy vs benchmarks</option>
+              <option value="stocks">Company candles</option>
+            </select>
+            <span class="snapshot" id="snapshot-label">Loading dataset…</span>
+            <button id="refresh-button" class="secondary">Refresh view</button>
+          </div>
+        </header>
+
+        <section class="view active" id="overview">
+          <div class="alert info">
+            <div><span class="pulse"></span><strong>Research dataset</strong></div>
+            <p id="pipeline-summary">Loading validated dataset…</p>
+          </div>
+          <div class="metrics">
+            <article class="metric hero-metric"><span>Equal-weight return</span><strong id="metric-return">—</strong><small id="metric-period">Selected chart period</small></article>
+            <article class="metric"><span>Annualized volatility</span><strong id="metric-volatility">—</strong><small id="metric-sessions">Selected-period estimate</small></article>
+            <article class="metric"><span>Maximum drawdown</span><strong id="metric-drawdown" class="negative">—</strong><small>Selected chart period</small></article>
+            <article class="metric"><span>Observed symbols</span><strong id="metric-coverage">—</strong><small>Full dashboard dataset</small></article>
+          </div>
+          <div class="grid two-one">
+            <article class="panel chart-panel" id="portfolio-chart-panel">
+              <div class="panel-head"><div><p class="eyebrow" id="growth-eyebrow">PORTFOLIO VS PRICE INDICES</p><h2 id="growth-title">Comparative growth</h2></div><span class="tag">Rebased 1.00</span></div>
+              <div class="range-controls" aria-label="Chart period">
+                <button data-range="1D">1D</button><button data-range="1W">1W</button><button data-range="1M">1M</button><button data-range="3M">3M</button><button data-range="6M">6M</button><button data-range="1Y">1Y</button><button class="active" data-range="5Y">5Y</button>
+                <label>From <input id="range-start" type="date"></label><label>To <input id="range-end" type="date"></label><button id="apply-custom">Apply</button>
+              </div>
+              <div id="chart-legend" class="chart-legend"></div>
+              <label><input type="checkbox" id="positive-sessions" checked> <span id="session-marker-label">Mark positive equal-weight sessions (▲)</span></label>
+              <div class="chart-tools"><button id="equity-zoom-in" title="Zoom in">＋</button><button id="equity-zoom-out" title="Zoom out">−</button><button id="equity-reset">Reset view</button><span class="desktop-chart-hint">Scroll to zoom · drag to pan</span><span class="touch-chart-hint">Pinch or tap +/− to zoom · swipe to pan · scroll outside the plot</span></div>
+              <div class="interactive-chart-wrap"><div id="equity-chart" class="chart" role="img" aria-label="Interactive equal-weight portfolio growth chart"></div><div id="equity-tooltip" class="chart-tooltip" hidden></div></div>
+              <label>Scroll through sessions <input id="equity-scroll" type="range" min="0" max="0" value="0" disabled></label>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">PIPELINE</p><h2>Current state</h2></div></div>
+              <ol class="pipeline">
+                <li class="done"><span>Market data</span><small>Official NSE reports</small></li>
+                <li><span>Validation</span><small>See Data health and Operations</small></li>
+                <li><span>Corporate actions</span><small>See action ledger</small></li>
+                <li class="done"><span>Baseline</span><small>Equal-weight complete</small></li>
+                <li><span>Benchmark indices</span><small id="benchmark-count">—</small></li>
+                <li><span>ML model</span><small>Not trained</small></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="artha">
+          <article class="panel" style="margin-bottom:18px">
+            <div class="panel-head"><div><h2>Strategy profit and loss</h2><p id="artha-pnl-period">Full backtest</p></div>
+              <label>Starting capital (₹) <input id="artha-capital" type="number" min="1" step="any" inputmode="decimal"></label>
+            </div>
+            <div class="metrics" aria-live="polite">
+              <article class="metric"><span>Net return</span><strong id="artha-net-return">—</strong></article>
+              <article class="metric"><span>Net profit / loss</span><strong id="artha-net-pnl">—</strong></article>
+              <article class="metric"><span>Ending value</span><strong id="artha-ending-value">—</strong></article>
+            </div>
+            <p>Starting capital applies at the beginning of the selected dates. Zooming and scrolling change the chart view. The totals use the chosen date range and scale the saved after-cost results proportionally.</p>
+          </article>
+          <div id="artha-chart-slot"></div>
+          <div class="grid equal" style="margin-top:18px">
+            <article class="panel">
+              <h2>How ARTHA gets a daily result</h2>
+              <ol class="pipeline">
+                <li class="done"><span>Rank eligible stocks</span><small>The momentum strategy combines past returns, volatility and drawdown.</small></li>
+                <li class="done"><span>Simulate the portfolio</span><small>Hold the strategy’s selections and apply modeled costs when trades occur.</small></li>
+                <li class="done"><span>Mark the daily result</span><small>Compare simulated portfolio value with the previous session. ▲ gained, ▼ lost.</small></li>
+              </ol>
+            </article>
+            <article class="panel">
+              <h2>How to read the comparison</h2>
+              <p>The strategy line uses simulated returns after modeled trading costs. The equal-weight baseline averages the included stock returns before costs. Both lines compound session returns and are rebased for the selected chart window.</p>
+              <p><strong>Example:</strong> Two equally weighted stocks return +2% and −1%. The baseline gains +0.5% that day. The strategy can gain or lose by a different amount because it holds different weights and includes costs.</p>
+              <p>Hover for the date and daily returns. Scroll to zoom and drag to pan. These are historical simulations.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="performance">
+          <div class="metrics">
+            <article class="metric"><span>Positive sessions</span><strong id="perf-positive">—</strong><small id="perf-session-count">Combined period</small></article>
+            <article class="metric"><span>Winning historical members</span><strong id="perf-winning">—</strong><small id="perf-symbol-count">Observed symbols</small></article>
+            <article class="metric"><span>Median individual-stock return</span><strong id="perf-median">—</strong><small id="perf-window">Combined membership window</small></article>
+            <article class="metric"><span>Worst session</span><strong id="perf-worst" class="negative">—</strong><small>equal-weight portfolio</small></article>
+          </div>
+          <div class="grid equal">
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">LEADERS</p><h2>Momentum ranking</h2></div></div><div id="leaders"></div></article>
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">LAGGARDS</p><h2>Weakest period returns</h2></div></div><div id="laggards"></div></article>
+          </div>
+          <article class="panel" style="margin-top:18px">
+            <div class="panel-head"><div><p class="eyebrow">EXECUTION REALISM</p><h2>Cost-aware rebalancing</h2></div></div>
+            <div id="cost-scenarios" class="checklist"></div>
+          </article>
+          <div class="alert warning"><strong>Membership under review</strong><p>These results use reconstructed historical membership. See Operations for the latest ledger audit.</p></div>
+        </section>
+
+        <section class="view" id="data">
+          <div class="metrics">
+            <article class="metric"><span>Adjusted candles</span><strong id="health-rows">—</strong><small id="health-coverage">Historical symbols and sessions</small></article>
+            <article class="metric"><span>Missing values</span><strong id="health-missing">—</strong><small>Required numeric fields</small></article>
+            <article class="metric"><span>Duplicates</span><strong id="health-duplicates">—</strong><small>Symbol/session pairs</small></article>
+            <article class="metric"><span>Extreme moves flagged</span><strong id="health-extremes">—</strong><small>Combined review set</small></article>
+          </div>
+          <div class="grid two-one">
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">DATA QUALITY</p><h2>Dataset checks</h2></div></div>
+              <div class="checklist">
+                <div><span>Sessions processed</span><strong id="health-sessions">—</strong></div>
+                <div><span>Zero-volume rows</span><strong id="health-zero-volume">—</strong></div>
+                <div><span>Trading-series changes</span><strong id="health-series">—</strong></div>
+                <div><span>Corporate actions</span><strong>See action ledger</strong></div>
+              </div>
+            </article>
+            <article class="panel event-card">
+              <p class="eyebrow">DATA REVIEW</p><h2 id="health-review-title">Extreme moves</h2><p>Flagged returns in the active dashboard dataset. See Operations for review progress.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="operations">
+          <div class="metrics">
+            <article class="metric hero-metric"><span>Downloaded sessions</span><strong id="ops-downloaded">—</strong><small id="ops-range">Checking raw manifest…</small></article>
+            <article class="metric"><span>Local data storage</span><strong id="ops-storage">—</strong><small>ARTHA data directory</small></article>
+            <article class="metric"><span>Data files</span><strong id="ops-files">—</strong><small>Raw and generated outputs</small></article>
+            <article class="metric"><span>Combined ledger rows</span><strong id="ops-ledger">—</strong><small id="ops-releases">Official membership releases</small></article>
+            <article class="metric"><span>Dashboard sessions above 500 securities</span><strong id="ops-above-500">—</strong><small id="ops-membership-total">Membership counts unavailable</small></article>
+          </div>
+          <div class="grid two-one">
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">WORKFLOW</p><h2>Download → combine → load</h2></div><span id="ops-generated" class="tag">Loading</span></div>
+              <ol id="ops-stages" class="pipeline operations-pipeline"></ol>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">STORAGE</p><h2>Files by stage</h2></div></div>
+              <div id="ops-categories" class="file-categories"></div>
+            </article>
+          </div>
+          <article class="panel" style="margin-top:18px">
+            <div class="panel-head"><div><p class="eyebrow">FILE ACTIVITY</p><h2>Recently created or updated</h2></div><span class="tag">Local files</span></div>
+            <div class="file-table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Size</th><th>Modified</th></tr></thead><tbody id="ops-recent-files"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="stocks">
+          <div class="explorer-controls">
+            <input id="stock-search" list="stock-symbols" placeholder="Search symbol, e.g. RELIANCE" aria-label="Stock symbol">
+            <datalist id="stock-symbols"></datalist>
+            <select id="stock-range" aria-label="Candle range"><option value="22">1 month</option><option value="66">3 months</option><option value="126">6 months</option><option value="253">1 year</option><option value="756">3 years</option><option value="1261" selected>5 years</option></select>
+            <select id="price-mode" aria-label="Price type"><option value="adjusted" selected>Adjusted prices</option><option value="raw">Raw exchange prices</option></select>
+            <button id="load-stock" class="secondary">Load symbol</button>
+          </div>
+          <div class="metrics">
+            <article class="metric hero-metric"><span>Selected symbol</span><strong id="stock-symbol">—</strong><small id="stock-series">Search or choose below</small></article>
+            <article class="metric"><span>Selected-period return</span><strong id="stock-return">—</strong><small>Compounded from ARTHA inputs</small></article>
+            <article class="metric"><span>Latest adjusted close</span><strong id="stock-close">—</strong><small id="stock-date">—</small></article>
+            <article class="metric"><span>Maximum drawdown</span><strong id="stock-drawdown">—</strong><small>Within selected period</small></article>
+          </div>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">OHLCV CANDLES</p><h2 id="stock-chart-title">Choose a company</h2></div><span class="tag">Green gain · red loss</span></div>
+            <div class="chart-tools"><button id="stock-zoom-in" title="Zoom in">＋</button><button id="stock-zoom-out" title="Zoom out">−</button><button id="stock-reset">Reset view</button><span class="desktop-chart-hint">Scroll to zoom · drag to pan</span><span class="touch-chart-hint">Pinch or tap +/− to zoom · swipe to pan · scroll outside the plot</span></div>
+            <div class="interactive-chart-wrap"><div id="stock-chart" class="stock-chart" role="img" aria-label="Interactive selected stock candlestick and volume chart"></div><div id="stock-tooltip" class="chart-tooltip" hidden></div></div>
+            <label>Scroll through sessions <input id="stock-scroll" type="range" min="0" max="0" value="0" disabled></label>
+            <p class="stock-note">Wicks show daily high/low, bodies show open/close, lower bars show volume, and <span class="action-key">amber markers</span> identify split or bonus sessions. Adjusted prices are what ARTHA uses for returns and modeling features.</p>
+          </article>
+          <article class="panel" style="margin-top:18px">
+            <div class="panel-head"><div><p class="eyebrow">OBSERVED SYMBOLS</p><h2>Dataset gain/loss map</h2></div><span class="tag" id="stock-identity-counts">Loading counts…</span></div>
+            <div id="stock-tape" class="stock-tape"></div>
+          </article>
+        </section>
+
+        <section class="view" id="models">
+          <div class="empty-state">
+            <div class="model-icon">ML</div>
+            <p class="eyebrow">MODEL STATUS</p>
+            <h2>No predictive model trained yet</h2>
+            <p>ARTHA is currently validating data, adjustments, features, and non-AI baselines. This is intentional: models come only after benchmark histories, longer coverage, and realistic costs are ready.</p>
+            <div class="model-roadmap">
+              <span class="complete">Data pipeline</span><span class="complete">Features</span><span class="complete">Baseline</span><span class="current">Benchmarks</span><span>Baseline ML</span><span>Paper trading</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="notes">
+          <div id="notes-index">
+            <p class="notes-intro">A living explanation of ARTHA: what we are building, how every major calculation works, what has been completed, what remains, and the mistakes that were discovered and corrected.</p>
+            <div id="notes-grid" class="notes-grid"><div class="alert info"><strong>Loading project notes…</strong><p>If this remains visible, refresh the page once.</p></div></div>
+          </div>
+          <div id="notes-detail" class="notes-detail" hidden>
+            <button id="notes-back" class="secondary notes-back">← Back to all sections</button>
+            <article id="notes-article" class="panel notes-article"></article>
+          </div>
+        </section>
+
+        <footer>ARTHA is a research system, not financial advice. No live brokerage connection or order execution is enabled.</footer>
+      </main>
+    </div>
+    <link rel="stylesheet" href="interactive.css?v=3">
+    <script src="app.js?v=17"></script>
+  </body>
+</html>

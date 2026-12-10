@@ -1,0 +1,187 @@
+{
+  "updated": "09 December 2026",
+  "sections": [
+    {
+      "id": "glossary",
+      "number": "11",
+      "title": "ARTHA glossary and dashboard guide",
+      "summary": "Look up market abbreviations, chart labels, data checks, and the language of backtesting and models.",
+      "status": "Reference",
+      "details": [
+        {"heading": "Sessions, symbols, and candles", "image": {"src": "assets/membership-timeline.svg", "alt": "Timeline showing how Nifty 500 membership changes across trading dates", "caption": "Different dates can have different members. The dataset accumulates symbols across the whole window."}, "bullets": [
+          "<strong>NSE</strong> — National Stock Exchange of India. NSE Indices maintains the Nifty indices.",
+          "<strong>Trading session</strong> — one exchange trading day in this daily dataset.",
+          "<strong>Symbol or ticker</strong> — the code used to find a security, such as RELIANCE. A ticker may change over time. <strong>ISIN</strong> means International Securities Identification Number and identifies a security.",
+          "<strong>Company vs security</strong> — a company can have more than one security, such as ordinary shares and shares with differential voting rights (DVR). That can produce more securities than companies on an index date.",
+          "<strong>Point-in-time membership</strong> — which securities belonged to the index on a specific date. The membership ledger records changes and effective dates. An eligible security and an available candle are counted separately."
+        ]},
+        {"heading": "Reading a chart", "image": {"src": "assets/candle-anatomy.svg", "alt": "Candlestick showing the open, high, low and close", "caption": "The body shows open to close. The wicks reach the session’s high and low."}, "bullets": [
+          "<strong>EOD</strong> — end of day. An EOD candle summarizes one session. <strong>OHLCV</strong> means Open, High, Low, Close and Volume. Volume counts units traded.",
+          "<strong>Raw vs adjusted prices</strong> — raw prices are as reported by the exchange. Adjusted prices put historical values on a comparable basis for supported corporate actions such as splits and bonuses.",
+          "<strong>Candle colour</strong> compares today’s close with today’s open. <strong>Daily return</strong> compares today’s close with the previous close on a comparable basis."
+        ], "formulas": ["Example: previous close ₹100 → open ₹105 → close ₹103. Red candle, but daily return = ₹103 ÷ ₹100 − 1 = +3%."]},
+        {"heading": "The three dashboard counts", "bullets": [
+          "<strong>Positive sessions</strong> counts days when the equal-weight baseline’s daily return was above zero.",
+          "<strong>Winning historical members</strong> counts ticker symbols with positive compounded returns across their included observations. Different symbols can have different start and end dates.",
+          "<strong>Adjusted candles</strong> counts included symbol–session rows. A session with 490 included symbols contributes 490 candles. Summing each session’s rows gives the dataset total."
+        ]},
+        {"heading": "Performance, benchmarks, and trading costs", "bullets": [
+          "<strong>Baseline</strong> — a comparison strategy. <strong>Equal weight</strong> gives each eligible observation used in the daily baseline an equal contribution. <strong>Momentum</strong> measures recent performance and can be used to rank stocks.",
+          "<strong>Compounded return</strong> — multiply each period’s growth factor, then subtract 1. <strong>Median</strong> is the middle of the sorted individual returns. It describes a typical symbol and differs from portfolio return.",
+          "<strong>Volatility</strong> measures how much returns vary. <strong>Maximum drawdown</strong> is the largest percentage drop from a previous portfolio peak.",
+          "<strong>Benchmark</strong> — a comparison index or strategy. A <strong>price index</strong> tracks price changes. A <strong>TRI</strong> or Total Return Index also accounts for reinvested dividends. <strong>Rebased to 1.00</strong> means the chart expresses growth relative to a common starting value.",
+          "<strong>Gross return</strong> is before modeled trading costs. <strong>Net return</strong> is after them. <strong>Turnover</strong> is how much the portfolio trades. <strong>Rebalancing</strong> brings holdings back toward target weights. <strong>Slippage</strong> is the gap between the reference and simulated execution price."
+        ]},
+        {"heading": "Data quality and model vocabulary", "image": {"src": "assets/artha-pipeline.svg", "alt": "ARTHA pipeline from market data through validation, features, baseline and machine learning", "caption": "Market data is validated before it is used by baselines or models."}, "bullets": [
+          "<strong>Missing value</strong> means a required field is absent in a row. <strong>Missing candle</strong> means the whole symbol–session row is absent. <strong>Duplicate</strong> means a symbol–session appears more than once.",
+          "<strong>Extreme move flag</strong> sends a large daily return for review. It may reflect a genuine move, a corporate action, or a data issue. <strong>Corporate actions</strong> include splits, bonuses, dividends and demergers.",
+          "<strong>Feature</strong> — an input available when the score is produced. <strong>Label</strong> — the later outcome a model learns to predict. <strong>Lookback</strong> is how far back a feature reads. <strong>Prediction horizon</strong> is how far ahead the outcome is measured.",
+          "<strong>ML</strong> — machine learning. A <strong>linear ranker</strong> combines weighted features into a score. <strong>Boosted trees</strong> combine successive decision trees to capture more complex relationships.",
+          "<strong>Backtest</strong> — a historical simulation. Training fits the model, validation guides choices, and a held-out test measures later performance. <strong>Walk-forward</strong> repeats this in chronological order. <strong>Leakage</strong> means future information influenced an earlier decision.",
+          "<strong>Paper trading</strong> simulates orders as new data arrives. <strong>F&amp;O</strong> means futures and options, instruments with contract-specific rules such as expiry."
+        ]}
+      ]
+    },
+    {
+      "id": "purpose",
+      "number": "01",
+      "title": "What ARTHA is",
+      "summary": "The project goal, what the system currently does, and what 'working' will mean.",
+      "status": "foundation complete",
+      "details": [
+        {"heading": "Visual overview", "image": {"src": "assets/artha-pipeline.svg", "alt": "Flowchart of ARTHA from official data through validation, features, baselines and machine learning", "caption": "ARTHA moves from verified evidence to increasingly complex methods; machine learning is deliberately near the end."}},
+        {"heading": "Purpose", "paragraphs": ["ARTHA is a research system for studying and ranking Indian equities, beginning with the Nifty 500 universe. It is being built in stages so that data correctness, realistic execution costs, and out-of-sample validation come before machine learning.", "The system is not connected to a broker and does not place orders. A working first version will download data, validate it, calculate features, rank stocks, construct a research portfolio, record every decision, and display performance and risk in this dashboard."]},
+        {"heading": "Why we started with a non-AI baseline", "paragraphs": ["A model is useful only if it beats simple, transparent alternatives. ARTHA therefore calculates an equal-weight portfolio and a rule-based momentum portfolio first. Future models must improve on these after costs and without using future information."]},
+        {"heading": "Final research window", "bullets": ["Extend backward to approximately December 2015.", "Include the prepared December 2025–December 2026 period.", "Target approximately December 2015–December 2026 overall.", "Keep 2026 untouched during model selection so it can serve as a final out-of-sample test."]}
+      ]
+    },
+    {
+      "id": "data",
+      "number": "02",
+      "title": "Data collection and files",
+      "summary": "Where prices come from, what a candle contains, what is downloaded, and how files are stored.",
+      "status": "current window complete",
+      "details": [
+        {"heading": "Market data", "image": {"src": "assets/candle-anatomy.svg", "alt": "Diagram explaining the body and wick of green and red candlesticks", "caption": "A daily candle summarizes the open, high, low, and close; it does not show every intraday movement."}, "paragraphs": ["ARTHA reads official NSE end-of-day candles. Each candle contains open, high, low, close, previous close, volume, trades, symbol, trading series, and session date. These are daily candles, not single price observations.", "Raw reports are preserved unchanged. Processed datasets are written separately so every transformation can be audited and reproduced."]},
+        {"heading": "Downloaded coverage", "bullets": ["Historical point-in-time window: 1 December 2021–5 December 2025.", "Recent prepared window: 8 December 2025–4 December 2026.", "993 historical trading sessions were loaded into the multi-year point-in-time dataset.", "484,345 historical constituent candle rows were produced.", "The earlier years, approximately 2015–November 2021, still need to be downloaded and processed."]},
+        {"heading": "Storage", "paragraphs": ["The dashboard's Data operations page scans the local data directory and reports current file counts and storage. Ten years of raw daily reports were estimated at roughly 1.6 GB, with processed data, features, analysis outputs, and temporary files likely bringing the project total to roughly 2–3 GB."]}
+      ]
+    },
+    {
+      "id": "membership",
+      "number": "03",
+      "title": "Historical Nifty 500 membership",
+      "summary": "Why today's constituents cannot be used across history and how point-in-time membership was reconstructed.",
+      "status": "2021–2026 validated",
+      "details": [
+        {"heading": "Membership through time", "image": {"src": "assets/membership-timeline.svg", "alt": "Timeline showing Nifty 500 membership changing between 2021 and 2026", "caption": "Membership is reconstructed for each date so later winners are not inserted into earlier periods."}},
+        {"heading": "The survivorship-bias problem", "paragraphs": ["Using today's 500 companies throughout history would remove companies that failed or left the index and introduce newer winners before they were eligible. This creates survivorship and look-ahead bias.", "ARTHA instead determines which 500 companies belonged to the index on each session."]},
+        {"heading": "How the ledger works", "bullets": ["Official NSE Indices press releases are scanned for periodic and exceptional replacements.", "Each effective date records removed and added symbols.", "Amendments and revocations are applied explicitly.", "Ticker migrations are recorded so old candles remain linked to the same company after a symbol change.", "Membership is reconstructed backward from a verified current snapshot."]},
+        {"heading": "Validation result", "paragraphs": ["The current ledger produces exactly 500 constituents per session. It contains 785 membership intervals covering 731 historical symbols. Only 677 symbols appear in the processed price window because some historical members fall outside that window or lack eligible candles during it."]}
+      ]
+    },
+    {
+      "id": "adjustments",
+      "number": "04",
+      "title": "Corporate actions and adjusted candles",
+      "summary": "How splits, bonuses, dividends, demergers, and listing discontinuities affect returns.",
+      "status": "split/bonus complete · discontinuities pending",
+      "details": [
+        {"heading": "Adjustment at a glance", "image": {"src": "assets/corporate-action.svg", "alt": "Diagram comparing a misleading raw split price with adjusted price history", "caption": "A two-for-one split changes the price per share and share count, not shareholder value by itself."}},
+        {"heading": "Why adjustment is necessary", "paragraphs": ["A stock split or bonus increases the number of shares and mechanically lowers the price. Without adjustment, that price change can look like a loss even though shareholder value did not disappear."]},
+        {"heading": "Adjustment formulas", "formulas": ["Split factor = new shares ÷ existing shares", "Bonus factor = (bonus shares + existing shares) ÷ existing shares", "Adjusted historical price = raw historical price ÷ cumulative adjustment factor", "Adjusted historical volume = raw historical volume × cumulative adjustment factor"]},
+        {"heading": "Current action ledger", "bullets": ["3,659 corporate-action records were collected for the historical symbol set.", "Split and equity-bonus events are applied to price history.", "Raw candles remain untouched.", "Non-equity instruments such as bonus NCRPS are excluded from equity-price adjustment."]},
+        {"heading": "Events requiring a different policy", "paragraphs": ["Demerger value is divided between the original and spun-off security. A first listing may use a reference price rather than a continuous prior close. A large special dividend transfers value to cash. These events cannot safely be treated like an ordinary one-day stock return, so they are flagged until entitlement-aware total returns are implemented."]}
+      ]
+    },
+    {
+      "id": "calculations",
+      "number": "05",
+      "title": "Calculations and performance",
+      "summary": "Plain-language definitions and formulas for returns, volatility, drawdown, rankings, and costs.",
+      "status": "baseline implemented",
+      "details": [
+        {"heading": "Daily stock return", "image": {"src": "assets/return-gap.svg", "alt": "Diagram showing how a red candle can still produce a positive close-to-close return", "caption": "Candle colour and ARTHA's daily return can disagree because their starting prices are different."}, "paragraphs": ["Candle colour compares today's open with today's close. ARTHA's daily return compares today's adjusted close with the previous session's adjusted close. A stock can therefore gap upward, fall slightly during the day, show a red candle, and still have a positive daily return."], "formulas": ["Close-to-close return = adjusted close today ÷ adjusted previous close − 1", "Intraday return = close today ÷ open today − 1", "Example: ₹105 ÷ ₹100 − 1 = +5% close-to-close"]},
+        {"heading": "Equal-weight portfolio", "paragraphs": ["Every eligible stock receives the same starting weight. The daily portfolio return is the average eligible constituent return for that session. This is a transparent benchmark, not a trained model."], "formulas": ["Portfolio return on day t = sum of eligible stock returns ÷ number of eligible stocks", "Wealth today = wealth yesterday × (1 + portfolio return today)"]},
+        {"heading": "Risk measurements", "formulas": ["Annualized volatility = standard deviation of daily returns × √252", "Drawdown = current wealth ÷ previous peak wealth − 1", "Maximum drawdown = most negative drawdown during the selected period"]},
+        {"heading": "Momentum ranking", "paragraphs": ["Momentum ranks companies by their compounded return over a defined lookback period. The current rule-based Momentum 25 strategy is a research baseline; it is not an ML prediction."]},
+        {"heading": "Transaction costs", "paragraphs": ["ARTHA simulates costs on a ₹1 crore research portfolio. More frequent rebalancing increases turnover and therefore taxes, fees, and assumed execution friction. Buy-and-hold, monthly, and weekly scenarios are reported separately."], "formulas": ["Net return = ending wealth after simulated transaction charges ÷ starting wealth − 1", "Turnover = total absolute value of target weight changes"]},
+        {"heading": "Benchmarks", "paragraphs": ["Official Nifty 500, Nifty 50, Nifty Midcap 100, and Nifty Smallcap 100 histories are rebased to 1.00 for chart comparison. Price-index and total-return-index comparisons must be labelled separately because dividends change the interpretation."]}
+      ]
+    },
+    {
+      "id": "completed",
+      "number": "06",
+      "title": "What has been completed",
+      "summary": "A concise record of the working pipeline and verified outputs produced so far.",
+      "status": "major preprocessing complete",
+      "details": [
+        {"heading": "Progress map", "image": {"src": "assets/progress-map.svg", "alt": "Diagram of completed ARTHA foundations and the stages built on them", "caption": "Completed infrastructure is the foundation; model development remains a later stage."}},
+        {"heading": "Project and dashboard", "bullets": ["Python project, command-line tools, automated tests, and research dashboard created.", "Overview, performance, data health, stock explorer, model lab, and data operations pages implemented.", "Desktop and mobile/Tailscale access supported through the local web server."]},
+        {"heading": "Data pipeline", "bullets": ["Official NSE raw-report download and resumable caching.", "Daily candle validation and canonical storage.", "Historical Nifty 500 membership reconstruction for 2021–2026.", "Corporate-action collection and split/bonus adjustment.", "Nine daily price, volume, volatility, range, momentum, and drawdown features.", "Official four-index benchmark history.", "Equal-weight baseline and three transaction-cost scenarios."]},
+        {"heading": "Quality work", "bullets": ["No duplicate symbol/session rows.", "No missing required numeric values.", "No zero-volume rows in the processed window.", "All 38 returns above ±20% reviewed and classified.", "The missing INFIBEAM split was corrected.", "All automated tests currently pass."]}
+      ]
+    },
+    {
+      "id": "mistakes",
+      "number": "07",
+      "title": "Mistakes found and how they were fixed",
+      "summary": "An honest audit trail of incorrect assumptions, failed validations, and the resulting safeguards.",
+      "status": "audit trail",
+      "accent": "warning",
+      "details": [
+        {"heading": "How a mistake becomes a safeguard", "image": {"src": "assets/quality-loop.svg", "alt": "Quality loop from detecting a mistake to investigation, prevention and retesting", "caption": "Corrections are converted into permanent parsing rules, ledgers, validations, or automated tests."}},
+        {"heading": "Stale failed-download status", "paragraphs": ["The raw manifest still listed 8 August 2022 as failed even after the report had been recovered. The Data operations generator was changed to verify the actual canonical file before reporting a failure. The dashboard now shows 993 downloaded sessions and zero unresolved download failures."]},
+        {"heading": "XLSX disguised as CSV", "paragraphs": ["One NSE historical URL returned an Excel workbook even though the expected endpoint looked like CSV. The provider was extended to detect ZIP/XLSX signatures, read the workbook safely, convert the active sheet, and validate the resulting candles."]},
+        {"heading": "Incomplete membership ledger", "paragraphs": ["The first ledger used only normal March and September reviews and reconstructed 504 members instead of 500. ARTHA now scans the full official press-release archive, includes exceptional replacements, applies revocations, and validates exactly 500 members per session."]},
+        {"heading": "Amendments applied twice", "paragraphs": ["IREDA/VGUARD and IDEA/PRSMJOHNSN announcements revoked parts of earlier periodic decisions. Applying both documents as ordinary additions created inconsistent membership. A separate override ledger now revokes the original rows and applies the final official result."]},
+        {"heading": "Ticker changes mistaken for membership changes", "paragraphs": ["Symbols such as ZOMATO→ETERNAL, GMRINFRA→GMRAIRPORT, HBLPOWER→HBLENGINE, and AKZOINDIA→JSWDULUX caused reverse reconstruction mismatches. Exact transition dates were detected from the downloaded NSE reports and recorded as symbol migrations."]},
+        {"heading": "Ambiguous benchmark dates", "paragraphs": ["Older NSE index reports sometimes used an ambiguous internal date ordering. A 6 April request could contain 04-06-2023. The parser now tries both day-month and month-day interpretations and accepts only the interpretation matching the requested session."]},
+        {"heading": "TVS Motor NCRPS misclassified as equity bonus", "paragraphs": ["A 4:1 bonus issue of non-convertible redeemable preference shares was initially treated as an equity-share bonus and created a false +398.50% return. Corporate-action classification now rejects NCRPS, preference-share, debenture, and warrant bonuses from equity-price adjustment."]},
+        {"heading": "Missing INFIBEAM split", "paragraphs": ["INFIBEAM's 14 March 2022 two-for-one split was absent from the retrieved ledger, producing a false −51.96% return. A verified known-action entry was added; the corrected adjusted return is −3.91%."]}
+      ]
+    },
+    {
+      "id": "pending",
+      "number": "08",
+      "title": "What is pending",
+      "summary": "The ordered remaining work before the first predictive model can be considered trustworthy.",
+      "status": "next actions",
+      "accent": "current",
+      "details": [
+        {"heading": "Ordered roadmap", "image": {"src": "assets/roadmap.svg", "alt": "Timeline from validated data through ten-year history, training and final testing", "caption": "The untouched final test comes only after data policies and model choices are frozen."}},
+        {"heading": "Immediate preprocessing", "bullets": ["Implement entitlement-aware handling for six demerger sessions.", "Treat ASTERDM's ₹118 special dividend as a cash distribution in total-return labels.", "Exclude RAYMONDLSL's first trading day from ordinary return labels.", "Regenerate the baseline and cost scenarios after these policies are applied."]},
+        {"heading": "Extend to the final history", "bullets": ["Download approximately December 2015–November 2021 raw NSE reports.", "Reconstruct historical Nifty 500 membership for the added years.", "Collect and validate corporate actions for all additional historical symbols.", "Combine the older data with 2021–2025 and the prepared 2025–2026 period."]},
+        {"heading": "Before modeling", "bullets": ["Freeze and version the validated dataset.", "Create chronological train, validation, and test periods.", "Prevent future membership, corporate actions, prices, or benchmark data from leaking backward.", "Keep 2026 untouched while selecting features and models."]},
+        {"heading": "Model and deployment roadmap", "bullets": ["Train simple interpretable baselines first.", "Build a walk-forward stock-ranking model.", "Compare after costs, turnover, liquidity, and risk constraints.", "Display every score, portfolio change, and reason in the dashboard.", "Run research-only paper trading for months before considering any live integration."]}
+      ]
+    },
+    {
+      "id": "stocks-guide",
+      "number": "09",
+      "title": "Stocks we study and how to read them",
+      "summary": "Which companies enter ARTHA, how targets are ranked, and a practical guide to checking candles and returns.",
+      "status": "stock-reading guide",
+      "details": [
+        {"heading": "The target universe", "image": {"src": "assets/stock-universe.svg", "alt": "Flow diagram from point-in-time Nifty 500 membership through quality checks and ranking", "caption": "ARTHA first decides which stocks were genuinely eligible, then validates their data, and only then ranks them."}, "paragraphs": ["ARTHA begins with the companies that belonged to the Nifty 500 on each historical date. It does not pretend that today's 500 companies existed throughout the past. This point-in-time universe is the pool from which a research strategy may select stocks.", "The current Momentum 25 strategy ranks eligible stocks using a transparent momentum rule and holds the top 25 under the defined schedule. It is a baseline for comparison—not a trained model and not a promise that those stocks will rise. The future ML model will rank the same eligible universe only after leakage-safe training and validation are complete."]},
+        {"heading": "How to view and verify a company", "bullets": ["Open Stock explorer from the left navigation.", "Type an NSE symbol such as RELIANCE and press Enter or choose a company from the gain/loss list.", "Select adjusted prices for research returns; use raw prices to inspect what was actually printed by the exchange before split or bonus adjustment.", "Choose the session count, then use +/− or the mouse wheel to zoom and drag horizontally to pan.", "Hover over a candle to read the exact date, open, high, low, close, volume, close-to-close return, and any recorded corporate action.", "Check the selected-period return and maximum drawdown cards, then compare the stock with the portfolio and official indices rather than judging it from one candle."]},
+        {"heading": "What each candle tells us", "bullets": ["Green body: close was at or above that day's open.", "Red body: close was below that day's open.", "Upper and lower wicks: the highest and lowest traded prices reported for the session.", "Volume bar: the number of shares traded; unusual volume can help identify an event but does not by itself predict direction.", "Gap: today's open is materially above or below the previous close.", "Close-to-close return: the performance measure ARTHA compounds across sessions."], "paragraphs": ["A red candle does not always mean a negative close-to-close return. For example, RELIANCE on 8 April 2026 opened at ₹1,349.00 and closed at ₹1,347.80, so its intraday return was about −0.09%. Its previous close was ₹1,304.60, so its close-to-close return was +3.31%."]},
+        {"heading": "What to check before trusting a move", "bullets": ["Corporate actions: splits, bonuses, demergers, and special dividends can create misleading raw-price jumps.", "Listing or symbol changes: a first trading day or ticker migration may not be comparable with the preceding row.", "Liquidity and volume: a return can be difficult to trade at the displayed closing price when liquidity is weak.", "Look-ahead bias: only information available at that historical moment may be used for a simulated decision.", "Transaction costs and turnover: a profitable gross ranking can become weaker after realistic execution costs.", "Risk concentration: several different stocks may still share the same sector, factor, or market risk."], "paragraphs": ["No single candle, return, or momentum rank is a buy signal. We judge a method across many chronological test periods, after costs, with drawdown and benchmark comparisons."]},
+        {"heading": "Current limitation", "paragraphs": ["ARTHA is currently a research and validation system. Momentum rankings are rule-based, while the predictive model is still pending. Stock Explorer displays evidence from the dataset; it does not currently issue live recommendations, connect to a broker, or execute trades."]}
+      ]
+    },
+    {
+      "id": "manual",
+      "number": "10",
+      "title": "How to run it manually",
+      "summary": "The repeatable commands and the order in which ARTHA's pipeline operates.",
+      "status": "operator guide",
+      "details": [
+        {"heading": "Pipeline flow", "image": {"src": "assets/manual-flow.svg", "alt": "Flowchart for downloading, membership, adjustments, features, validation and dashboard refresh", "caption": "The manual workflow is sequential: investigate a failed gate before using its output downstream."}},
+        {"heading": "Start the dashboard", "code": ["cd E:\\Personal_Applications\\ARTHA\\dashboard-site\\dist", "python -m http.server 4173 --bind 0.0.0.0", "Open http://localhost:4173"]},
+        {"heading": "Refresh the Data operations snapshot", "code": ["cd E:\\Personal_Applications\\ARTHA", ".\\.venv\\Scripts\\Activate.ps1", "artha build-operations-dashboard --project-root . --output dashboard-site\\dist\\operations.json"]},
+        {"heading": "Pipeline order", "bullets": ["Download raw reports.", "Build or update the membership ledger.", "Filter each session to its point-in-time members.", "Collect corporate actions.", "Create adjusted candles.", "Generate features and quality reports.", "Run baselines, costs, benchmarks, and eventually models.", "Regenerate dashboard snapshots."]}
+      ]
+    }
+  ]
+}
