@@ -1,0 +1,39 @@
+session_date,symbol,observed_return,classification,handling,reason,source_url
+2022-01-11,IDEA,-0.2054,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_11012022.csv
+2022-03-14,INFIBEAM,-0.5196,missing_split_adjustment,correct,Two-for-one equity split was absent from the ingested corporate-action ledger,https://twelvedata.com/markets/547102/stock/nse/infibeam/historical-data/splits
+2022-06-13,RBLBANK,-0.2267,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_13062022.csv
+2022-11-21,EASEMYTRIP,0.2002,genuine_post_adjustment,retain,Three-for-one bonus and two-for-one split correctly produce an eightfold share factor,https://www.easemytrip.com/investor-pdf/2023/Annual-Report-2022-23.pdf
+2023-02-01,ADANIENT,-0.2820,genuine_market_move,retain,Market repricing following Hindenburg allegations and FPO withdrawal,https://apnews.com/article/34b4e2b85fb96050983a8b5b574c0ac1
+2023-02-02,ADANIENT,-0.2670,genuine_market_move,retain,Continuation of documented market repricing,https://apnews.com/article/34b4e2b85fb96050983a8b5b574c0ac1
+2023-02-06,IDEA,0.2044,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_06022023.csv
+2023-02-08,ADANIENT,0.2004,genuine_market_move,retain,Market rebound after the documented Adani selloff,https://apnews.com/article/34b4e2b85fb96050983a8b5b574c0ac1
+2023-07-12,DELTACORP,-0.2319,genuine_market_move,retain,Official NSE close corroborated and nearby ordinary dividend is too small to explain move,https://nsearchives.nseindia.com/content/indices/ind_close_all_12072023.csv
+2023-12-29,IDEA,0.2075,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_29122023.csv
+2024-01-02,ALOKINDS,0.2000,genuine_market_move,retain,Exchange price-limit move with no mechanical corporate action,https://nsearchives.nseindia.com/content/indices/ind_close_all_02012024.csv
+2024-01-10,NETWORK18,0.2000,genuine_market_move,retain,Exchange price-limit move with no mechanical corporate action,https://nsearchives.nseindia.com/content/indices/ind_close_all_10012024.csv
+2024-01-11,POLYCAB,-0.2104,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_11012024.csv
+2024-01-18,OFSS,0.2869,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_18012024.csv
+2024-01-23,ZEEL,-0.3261,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_23012024.csv
+2024-02-06,TRITURBINE,0.2000,genuine_market_move,retain,Exchange price-limit move with no mechanical corporate action,https://nsearchives.nseindia.com/content/indices/ind_close_all_06022024.csv
+2024-03-05,CGCL,0.2000,genuine_post_adjustment,retain,One-for-one bonus and two-for-one split correctly produce a fourfold share factor,https://nsearchives.nseindia.com/corporate/CGCL_06022024154939_Intimation_of_Record_Date_Bonus_and_Split_Final_signed.pdf
+2024-04-23,ASTERDM,-0.2218,special_dividend_discontinuity,adjust_total_return,Rs118 special dividend mechanically explains the apparent price drop,NSE corporate-action ledger
+2024-06-04,ADANIPORTS,-0.2115,genuine_market_move,retain,Broad election-results market selloff,https://indianexpress.com/article/business/market/india-election-results-share-market-live-updates-stock-market-today-9369126/
+2024-06-04,BHEL,-0.2084,genuine_market_move,retain,Broad election-results market selloff,https://indianexpress.com/article/business/market/india-election-results-share-market-live-updates-stock-market-today-9369126/
+2024-06-04,PFC,-0.2308,genuine_market_move,retain,Broad election-results market selloff,https://indianexpress.com/article/business/market/india-election-results-share-market-live-updates-stock-market-today-9369126/
+2024-06-04,RECLTD,-0.2519,genuine_market_move,retain,Broad election-results market selloff,https://indianexpress.com/article/business/market/india-election-results-share-market-live-updates-stock-market-today-9369126/
+2024-06-04,SAIL,-0.2002,genuine_market_move,retain,Broad election-results market selloff,https://indianexpress.com/article/business/market/india-election-results-share-market-live-updates-stock-market-today-9369126/
+2024-06-13,SANOFI,-0.3534,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger
+2024-07-11,RAYMOND,-0.3659,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger
+2024-09-05,RAYMONDLSL,0.8360,listing_reference_discontinuity,exclude,First trading day uses a listing reference rather than a continuous prior close,https://raymondlifestyle.com/uploads/Raymond-Lifestyle-Limited-Notice_R3.pdf
+2024-11-21,ADANIENT,-0.2261,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_21112024.csv
+2024-11-29,ADANIGREEN,0.2177,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_29112024.csv
+2025-01-24,CYIENT,-0.2338,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_24012025.csv
+2025-02-27,KEI,-0.2103,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_27022025.csv
+2025-03-11,INDUSINDBK,-0.2716,genuine_market_move,retain,Market response to disclosed derivatives-accounting discrepancy,https://indie.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/BSENSEIntimation27042025.pdf
+2025-04-07,SIEMENS,-0.4293,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger
+2025-05-14,RAYMOND,-0.6476,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger
+2025-05-22,ABFRL,-0.6659,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger
+2025-07-24,IEX,-0.2958,genuine_market_move,retain,CERC market-coupling announcement caused documented repricing,https://noticeblue.com/circulars/857d3f25-0ee3-421f-964a-e214b592e1d3
+2025-08-08,PGEL,-0.2009,genuine_market_move,retain,Official NSE close corroborated and no mechanical corporate action identified,https://nsearchives.nseindia.com/content/indices/ind_close_all_08082025.csv
+2025-08-13,NSLNISP,0.2000,genuine_market_move,retain,Exchange price-limit move with no mechanical corporate action,https://nsearchives.nseindia.com/content/indices/ind_close_all_13082025.csv
+2025-10-15,SKFINDIA,-0.5475,demerger_discontinuity,exclude_until_entitlement_modeled,Demerger changes shareholder value across two securities,NSE corporate-action ledger

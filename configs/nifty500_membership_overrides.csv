@@ -1,0 +1,69 @@
+operation,effective_date,removed_symbol,added_symbol,source_url
+revoke,2020-03-27,BLISSGVS,BHARATRAS,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,DHFL,CENTURYTEX,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,IFCI,FSC,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,IBULISL,GRSE,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,ITDCEM,GMMPFAUDLR,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,JISLJALEQS,FLUOROCHEM,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,KENNAMET,HATHWAY,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,KIRLOSENG,IIFLWAM,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,LAKSHVILAS,IRCTC,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,MAGMA,INGERRAND,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,NFL,JTEKTINDIA,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,PARAGMILK,MAHLIFE,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,PCJEWELLER,NAVNETEDUL,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,RELCAPITAL,SHARDACROP,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,RELINFRA,SCI,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,RPOWER,SWSOLAR,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,SHILPAMED,TATACOMM,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,SUNCLAYLTD,TATASTLLP,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,TASTYBITE,TCI,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,WABAG,VESUVIUS,https://www.niftyindices.com/Press_Release/ind_prs18022020.pdf
+revoke,2020-03-27,GAYAPROJ,SHILPAMED,https://www.niftyindices.com/Press_Release/ind_prs12032020.pdf
+revoke,2020-03-27,,ALKYLAMINE,https://www.niftyindices.com/Press_Release/ind_prs19032020.pdf
+revoke,2024-03-28,NAZARA,IREDA,https://www.niftyindices.com/Press_Release/ind_prs19032024.pdf
+revoke,2024-03-28,VGUARD,TMB,https://www.niftyindices.com/Press_Release/ind_prs19032024.pdf
+add,2024-03-28,NAZARA,TMB,https://www.niftyindices.com/Press_Release/ind_prs19032024.pdf
+revoke,2024-09-30,IDEA,VINATIORGA,https://www.niftyindices.com/Press_Release/ind_prs25092024.pdf
+add,2024-09-30,PRSMJOHNSN,VINATIORGA,https://www.niftyindices.com/Press_Release/ind_prs25092024.pdf
+add,2023-09-11,MFL,EPIGRAL,NSE daily reports observed symbol transition
+add,2024-11-05,GET&D,GVT&D,NSE daily reports observed symbol transition
+add,2024-12-11,GMRINFRA,GMRAIRPORT,NSE daily reports observed symbol transition
+add,2024-12-23,HBLPOWER,HBLENGINE,NSE daily reports observed symbol transition
+add,2025-04-09,ZOMATO,ETERNAL,NSE daily reports observed symbol transition
+add,2025-09-04,SWANENERGY,SWANCORP,NSE daily reports observed symbol transition
+add,2026-04-15,AKZOINDIA,JSWDULUX,NSE daily reports observed symbol transition
+add,2016-04-04,STYABS,INEOSSTYRO,NSE daily reports observed symbol transition
+add,2016-09-12,HITACHIHOM,JCHAC,NSE daily reports observed symbol transition
+add,2017-03-08,CROMPGREAV,CGPOWER,NSE daily reports observed symbol transition
+add,2019-01-16,IDFCBANK,IDFCFIRSTB,NSE daily reports observed symbol transition
+add,2019-04-09,TIFIN,CHOLAHLDNG,NSE daily reports observed symbol transition
+add,2020-01-23,RNAM,NAM-INDIA,NSE daily reports observed symbol transition
+add,2020-10-19,ESSELPACK,EPL,NSE daily reports observed symbol transition
+add,2020-10-28,IBVENTURES,DHANI,NSE daily reports observed symbol transition
+add,2020-10-29,STRTECH,STLTECH,NSE daily reports observed symbol transition
+add,2020-11-26,PAPERPROD,HUHTAMAKI,NSE daily reports observed symbol transition
+add,2021-01-13,ADANIGAS,ATGL,NSE daily reports observed symbol transition
+add,2021-07-22,ORIENTREF,RHIM,NSE daily reports observed symbol transition
+add,2021-11-11,ANGELBRKG,ANGELONE,NSE daily reports observed symbol transition
+add,2022-01-13,PHILIPCARB,PCBL,NSE daily reports observed symbol transition
+add,2022-02-17,BURGERKING,RBA,NSE daily reports observed symbol transition
+add,2022-08-05,MINDAIND,UNOMINDA,NSE daily reports observed symbol transition
+add,2022-12-05,LTI,LTIM,NSE daily reports observed symbol transition
+add,2023-01-23,IIFLWAM,360ONE,NSE daily reports observed symbol transition
+add,2023-06-19,MAHINDCIE,CIEINDIA,NSE daily reports observed symbol transition
+add,2023-08-24,ADANITRANS,ADANIENSOL,NSE daily reports observed symbol transition
+add,2024-06-07,AEGISCHEM,AEGISLOG,NSE daily reports observed symbol transition
+add,2024-08-30,TATAMTRDVR,,https://www.niftyindices.com/Press_Release/ind_prs23082024_1.pdf
+add,2024-10-10,CENTURYTEX,ABREL,NSE daily reports observed symbol transition
+add,2025-03-21,ISEC,RAYMONDLSL,https://www.niftyindices.com/Press_Release/ind_prs17032025.pdf
+add,2019-03-29,JCHAC,,https://niftyindices.com/Press_Release/ind_prs25022019.pdf
+add,2019-09-27,,JCHAC,https://www.niftyindices.com/Press_Release/ind_prs28082019.pdf
+add,2020-03-27,GAYAPROJ,FLUOROCHEM,https://www.niftyindices.com/Press_Release/ind_prs23032020.pdf
+revoke,2020-06-26,GAYAPROJ,CSBBANK,https://www.niftyindices.com/Press_Release/ind_prs10062020.pdf
+revoke,2020-06-26,KIRLOSENG,FLUOROCHEM,https://www.niftyindices.com/Press_Release/ind_prs10062020.pdf
+add,2020-06-26,KIRLOSENG,CSBBANK,https://www.niftyindices.com/Press_Release/ind_prs10062020.pdf
+add,2025-05-19,SUVENPHAR,COHANCE,NSE daily reports observed symbol transition
+add,2026-02-27,LTIM,LTM,NSE daily reports observed symbol transition
+add,2026-09-22,HEG,HEGAM,NSE daily reports observed symbol transition
+add,2026-10-23,ICICIPRULI,ICICILIFE,NSE daily reports observed symbol transition

@@ -1,0 +1,15 @@
+symbol,name,purpose
+NIFTY 50,Nifty 50,large-cap benchmark
+NIFTY MIDCAP 100,Nifty Midcap 100,mid-cap benchmark
+NIFTY SMLCAP 100,Nifty Smallcap 100,small-cap benchmark
+RELIANCE,Reliance Industries,liquid equity smoke tests
+HDFCBANK,HDFC Bank,liquid equity smoke tests
+ICICIBANK,ICICI Bank,liquid equity smoke tests
+INFY,Infosys,liquid equity smoke tests
+TCS,Tata Consultancy Services,liquid equity smoke tests
+SBIN,State Bank of India,liquid equity smoke tests
+LT,Larsen & Toubro,liquid equity smoke tests
+ITC,ITC,liquid equity smoke tests
+BHARTIARTL,Bharti Airtel,liquid equity smoke tests
+AXISBANK,Axis Bank,liquid equity smoke tests
+

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "artha"
+version = "0.1.0"
+description = "Research-first quantitative trading and investment platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "Proprietary" }
+authors = [{ name = "ARTHA Project" }]
+dependencies = [
+  "fonttools>=4.55,<5",
+  "openpyxl>=3.1,<4",
+  "pypdf>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.8,<1",
+]
+
+[project.scripts]
+artha = "artha.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/artha"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
